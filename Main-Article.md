@@ -37,7 +37,7 @@ So, the three parts are :
 Summarizing, the final output for all points would be an addition of those three terms :
 
 ```python
-dist = sum_rows(A^2), sum_rows(B^2), -2*matrix_multiplication(A, B)            (A)
+dist = sum_rows(A^2), sum_rows(B^2), -2*matrix_multiplication(A, B)  (I)
 ```
 
 This forms the basis of the proposals that would follow in the quest of finding better solutions.
@@ -53,18 +53,22 @@ There are various ways those sum reductions could be implemented with tweaks to 
 [1] Direct translation of (I) to NumPy using its universal functions [`ufuncs`](https://docs.scipy.org/doc/numpy-1.12.0/reference/ufuncs.html) would give us the distances, like so -
 
 ```python
-(A**2).sum(axis=1)[:,numpy.newaxis] + (B**2).sum(axis=1) -2*np.dot(A,B.T)      (B)
+dist = (A**2).sum(axis=1)[:,numpy.newaxis] \
+     + (B**2).sum(axis=1) \
+     - 2*numpy.dot(A,B.T)                                           (II)
 ```
 
 [2] Those element-wise squared summations could be offloaded to [`numpy.einsum`](https://docs.scipy.org/doc/numpy/reference/generated/numpy.einsum.html) which is very efficient for such cases as it performs two tasks of squaring and then summing along each row in one step. Thus, a better method and one that would be used across both of our CPU and GPU implementations, would be -
 
 ```python
-np.einsum('ij,ij->i',A,A)[:,None] + np.einsum('ij,ij->i',B,B) -2*np.dot(A,B.T) (C)
+dist = numpy.einsum('ij,ij->i',A,A)[:,numpy.newaxis] \
+     + numpy.einsum('ij,ij->i',B,B) \
+     - 2*numpy.dot(A,B.T)                                          (III)
 ```
 
-Please note that `None` is an alias for `numpy.newaxis` and is used to extend the arrays to `2D` to leverage [`NumPy broadcasting`](https://docs.scipy.org/doc/numpy/reference/ufuncs.html#broadcasting) by performing those element-wise multiplications in a vectorized manner.
+Please note that [`numpy.newaxis`](https://docs.scipy.org/doc/numpy/reference/arrays.indexing.html#numpy.newaxis) is used to extend the arrays to `2D` to leverage [`NumPy broadcasting`](https://docs.scipy.org/doc/numpy/reference/ufuncs.html#broadcasting) by performing those element-wise summations in a vectorized manner.
 
-We could think of the matrix-multiplication as the main task and then we are accumulating into it the sum of squared rows.
+We could think of the matrix-multiplication as the main task and then we are accumulating into it the sum of squared rows along the rows and columns.
 
 ### II. Extended versions based approach
 
@@ -96,7 +100,7 @@ Based on the discussion in the previous section, we have three options as argume
 
 - NumPy's `dot` or SciPy's `sgemm`/`dgemm`. We are calling them as - `'dot'` and `'gemm'` respectively for the function input argument.
 
-- Using `'float32'` for type-casting into `single-precision`/`np.float32` datatype or `'auto'` to signal to the code to decide the best possible datatype on it own i.e. automatically. This is the last input argument.
+- Using `'float32'` for type-casting into `single-precision`/`numpy.float32` datatype or `'auto'` to signal to the code to decide the best possible datatype on it own i.e. automatically. This is the last input argument.
 
 Employing the three options as arguments along with the two input arrays `A` and `B`, gives us the following syntax with its default values, like so :
 
