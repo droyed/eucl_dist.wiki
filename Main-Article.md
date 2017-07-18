@@ -323,38 +323,37 @@ dist(a, b, optimize_level=0, output="cpu")
 Briefly listing the operations involved with various modes for the first argument :
 
 	optimize_level = 0: 
-    	Transfer input arrays to GPU.
-    	Perform matrix-multiplication of them on GPU.
-    	Transfer them back to CPU.
+        Transfer input arrays to GPU.
+        Perform matrix-multiplication of them on GPU.
+        Transfer them back to CPU.
         Into it, add in squared summation of rows from the two
         input arrays in two separate steps allowing for broadcasting.
 
-	optimize_level = 1: 
-    	Perform squared summation of rows on CPU.
+	optimize_level = 1:
+        Perform squared summation of rows on CPU.
         Do their element-wise addition on CPU to obtain a 2D array.
         Transfer it to GPU.
         Add into it matrix multiplication of inputs arrays.
     
-	optimize_level = 2: 
-    	Perform squared summation of rows on CPU.
+	optimize_level = 2:
+        Perform squared summation of rows on CPU.
         Transfer these to GPU.
         Do their element-wise addition on GPU using skcuda module.
         Add it to the matrix multiplication of input arrays obtained on
         GPU using CUBLAS again supported by skcuda module.
                         
-	optimize_level = 3: 
-    	Perform squared summation of rows on CPU.
+	optimize_level = 3:
+        Perform squared summation of rows on CPU.
         Transfer them to GPU.
         Do their element-wise addition on GPU using custom CUDA kernel.
         Add it to the matrix multiplication of input arrays obtained on
         GPU using CUBLAS supported by skcuda module.
 
-	optimize_level = 4: 
-    	Transfer input arrays to GPU.
+	optimize_level = 4:
+        Transfer input arrays to GPU.
         Perform squared summation of their rows on GPU using custom CUDA kernel.
         Add it to the matrix multiplication of input arrays obtained on
         GPU using CUBLAS supported by skcuda module.
-    
 
 The second argument basically decides whether to keep the final data on GPU or bring it back to CPU, applicable for `optimize_level = 1,2,3,4`. Thus, `output = "cpu"` and `output="gpu"` are the two options for it. For `optimize_level = 0`, we don't have the option of `output = "gpu"`, given the way the corresponding method is implemented.
 
