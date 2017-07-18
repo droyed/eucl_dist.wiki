@@ -1,5 +1,3 @@
-# How to profile
-
 ## CPU Benchmarking
 
 To start off, we need to have the directory containing the extracted sub-directory `eucl_dist/` in the search path for modules. Let's say that path is `PATH0`. One way would be to change the current working directory to `PATH0`. Another would be to add `PATH0` into the search path, for which we would make use of [`sys.path`](https://docs.python.org/2/library/sys.html#sys.path), like so -
