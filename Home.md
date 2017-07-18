@@ -1,9 +1,9 @@
 ### Euclidean Distance Computation in Python
 
-- [Main Article]
+- [Main Article](https://github.com/droyed/eucl_dist/wiki/Main-Article)
 
-- [Application Examples]
+- [Application Examples](https://github.com/droyed/eucl_dist/wiki/Application-Examples)
 
-- [How to Profile]
+- [How to Profile](https://github.com/droyed/eucl_dist/wiki/How-to-profile)
 
 

@@ -41,7 +41,7 @@ In [112]: %timeit dist(a, b)
 1 loop, best of 3: 233 ms per loop
 ```
 
-Already some improvement! Referring to the [Combined best configurations table](#Combined best configurations:table) and emloying the best configuration -
+Already some improvement! Referring to the [Combined best configurations table](https://github.com/droyed/eucl_dist/wiki/Main-Article#combined-best-configurations) and emloying the best configuration -
 
 ```python
 In [114]: %timeit dist(a, b, matmul='gemm', method='ext', precision='float32')
@@ -61,7 +61,7 @@ In [116]: %timeit gdist(a, b)
 10 loops, best of 3: 171 ms per loop
 ```
 
-This is better than `pairwise_distances`, but slower than the proposed CPU version. Can we improve? Let's give it few more options. Again, referring to the [Combined best configurations table](#combined_best_configs_table), we see that `optimize_level=3` would work the best for such an input -
+This is better than `pairwise_distances`, but slower than the proposed CPU version. Can we improve? Let's give it few more options. Again, referring to the [Combined best configurations table](https://github.com/droyed/eucl_dist/wiki/Main-Article#combined-best-configurations), we see that `optimize_level=3` would work the best for such an input -
 
 ```python
 In [117]: %timeit gdist(a, b, optimize_level=3)
