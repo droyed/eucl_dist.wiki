@@ -34,6 +34,6 @@ Thus, we would save the results separately for `MKL` and `non-MKL` environments 
 
 For GPU version, we have function`dist` in `eucl_dist/gpu_dist.py`. The scipt to profile it, is at `benchmarking/gpu_profiling_magic.py`. As with CPU version, we would copy and paste the contents from  it onto IPython console and run those. The results would be saved as `.npy` files.
 
-# Combined results
+## Combined results
 
 After running scripts for CPU and GPU versions, we would have the speedup figures for all possible configurations. These figures were used and studied in the main article. These could be reproduced by loading `.npy` files saved earlier. The script to do so is at `benchmarking/print_speedups.py`.
