@@ -4,8 +4,10 @@
 
 To start off, we need to have the directory containing the extracted sub-directory `eucl_dist/` in the search path for modules. Let's say that path is `PATH0`. One way would be to change the current working directory to `PATH0`. Another would be to add `PATH0` into the search path, for which we would make use of [`sys.path`](https://docs.python.org/2/library/sys.html#sys.path), like so -
 
-    import sys
-    sys.path.insert(0, "PATH0")
+```python
+import sys
+sys.path.insert(0, "PATH0")
+```
 
 As CPU implementation of the distance finding, we have function`dist` in `eucl_dist/cpu_dist.py`.
 
@@ -13,16 +15,20 @@ For benchmarking, we have the script `benchmarking/cpu_profiling_magic.py`. This
 
 Now, the CPU version could be run in `MKL` and `non-MKL` environments. To enable `MKL` enviornment through anaconda, we need to add `anaconda/bin/` into system path `$PATH`. Upon running the profiling codes, we have the option to save the results as `.npy` files. While saving those `.npy` files, it would require user input on whether the setup has `MKL` enabled or not. So, its advisable to detect the same before running the script. Among various methods, one way is to use `.show_config()` method of `NumPy` or `SciPy`. Thus, running `numpy.__config__.show()` or `scipy.__config__.show()` would print a bunch of libraries info. In it, we need to look for `blas_mkl_info`. For example, with `MKL` enabled, at my end I get :
 
-    blas_mkl_info:
-        libraries = ['mkl_intel_lp64', 'mkl_intel_thread', 'mkl_core', 'iomp5', 'pthread']
-        library_dirs = ['/home/[user]/anaconda2/lib']
-        define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
-        include_dirs = ['/home/[user]/anaconda2/include']
+```python
+blas_mkl_info:
+    libraries = ['mkl_intel_lp64', 'mkl_intel_thread', 'mkl_core', 'iomp5', 'pthread']
+    library_dirs = ['/home/[user]/anaconda2/lib']
+    define_macros = [('SCIPY_MKL_H', None), ('HAVE_CBLAS', None)]
+    include_dirs = ['/home/[user]/anaconda2/include']
+```
 
 Without `MKL`, I had :
 
-    blas_mkl_info:
-      NOT AVAILABLE
+```python
+blas_mkl_info:
+  NOT AVAILABLE
+```
 
 Thus, we would save the results separately for `MKL` and `non-MKL` environments as separate `.npy` files.
 
