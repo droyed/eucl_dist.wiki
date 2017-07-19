@@ -48,9 +48,9 @@ This forms the basis of the proposals that would follow in the quest of finding 
 
 There are various ways those sum reductions could be implemented with tweaks to fit different software procedures and work well across various hardware architectures including parallel ones.
 
-### I. Accumulation based approach
+### I. Accumulation based
 
-[1] Direct translation of (I) to NumPy using its universal functions [`ufuncs`](https://docs.scipy.org/doc/numpy-1.12.0/reference/ufuncs.html) would give us the distances, like so -
+Direct translation of (I) to NumPy using its universal functions [`ufuncs`](https://docs.scipy.org/doc/numpy-1.12.0/reference/ufuncs.html) would give us the distances, like so -
 
 ```python
 dist = (A**2).sum(axis=1)[:,numpy.newaxis] \
@@ -58,7 +58,7 @@ dist = (A**2).sum(axis=1)[:,numpy.newaxis] \
      - 2*numpy.dot(A,B.T)                                           (II)
 ```
 
-[2] Those element-wise squared summations could be offloaded to [`numpy.einsum`](https://docs.scipy.org/doc/numpy/reference/generated/numpy.einsum.html) which is very efficient for such cases as it performs two tasks of squaring and then summing along each row in one step. Thus, a better method and one that would be used across both of our CPU and GPU implementations, would be -
+Those element-wise squared summations could be offloaded to [`numpy.einsum`](https://docs.scipy.org/doc/numpy/reference/generated/numpy.einsum.html) which is very efficient for such cases as it performs two tasks of squaring and then summing along each row in one step. Thus, a better method and one that would be used across both of our CPU and GPU implementations, would be -
 
 ```python
 dist = numpy.einsum('ij,ij->i',A,A)[:,numpy.newaxis] \
@@ -70,7 +70,7 @@ Please note that [`numpy.newaxis`](https://docs.scipy.org/doc/numpy/reference/ar
 
 We could think of the matrix-multiplication as the main task and then we are accumulating into it the sum of squared rows along the rows and columns.
 
-### II. Extended versions based approach
+### II. Extended versions based
 
 There's another way to do everything in a matrix multiplication with the idea of performing those row-wise squared summations as sum-reductions of a matrix multiplication itself.  Let's consider `A` and `B` as two arrays of shapes : `(M,3)` and `(N,3)`, i.e. `2D` NumPy arrays representing `M` points and `N` points in a three-dimensional space.  The process would be to create extended array versions of the input arrays, with the idea of performing matrix-multiplication between them leading us directly to the squared distance output.
 
@@ -139,7 +139,7 @@ For reference the system configuration used for benchmarking results had the spe
 
 As mentioned earlier, `scikit-learn's` `pairwise_distances` faired better than `SciPy's` `cdist`. So, for our tests we will use `pairwise_distances` to compare against the proposed implementations.
 
-### Benchmarking results
+#### Benchmarking results
 
 Running the [`profiling code`](https://github.com/droyed/eucl_dist/blob/master/benchmarking/cpu_profiling_magic.py) on the system with the specifications mentioned earlier, speedups for all configurations and thereafter filtering out configurations for the best speedups for each of the three datatypes - `int(int64)`, `float32` and `float64` are collected and those are shown below :
 
@@ -258,7 +258,7 @@ Now, different configurations seem to be producing the best speedups for each of
 
 <div id='chose_right_args'/>
 
-### Choosing the right input arguments
+### Choosing right inputs
 
 There are three optional arguments that decide how the inputs are processed and thus affect the performance to compute the euclidean distances.
 
