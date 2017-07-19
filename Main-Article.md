@@ -10,7 +10,7 @@ Distance computations between two sets of data have [`many forms`](https://en.wi
 
 As a note for reference for use throughout this article, we will assume that the columns hold the dimensions. Thus, a dataset holding n-dimensional points would be represented by `n` number of columns, while each row would be one point.
 
-The prospective method which forms the basis of this codebase has been around for sometime. Few external references could be found here - [`1`](https://statinfer.wordpress.com/2011/11/14/efficient-matlab-i-pairwise-distances/), [`2`](http://nonconditional.com/2014/04/on-the-trick-for-computing-the-squared-euclidian-distances-between-two-sets-of-vectors/), [`3`](https://medium.com/dataholiks-distillery/l2-distance-matrix-vectorization-trick-26aa3247ac6c). Few Stack Overflow posts that inspired the contents of this codebase were - [`1`](https://stackoverflow.com/a/23911671), [`2`](https://stackoverflow.com/a/26994722), [`3`](https://stackoverflow.com/a/42994680), [`4`](https://stackoverflow.com/questions/34110493).
+The prospective method which forms the basis of this codebase has been around for sometime. Few external references could be found here - [`1`](https://statinfer.wordpress.com/2011/11/14/efficient-matlab-i-pairwise-distances/), [`2`](http://nonconditional.com/2014/04/on-the-trick-for-computing-the-squared-euclidian-distances-between-two-sets-of-vectors/), [`3`](https://medium.com/dataholiks-distillery/l2-distance-matrix-vectorization-trick-26aa3247ac6c). Few Stack Overflow posts that inspired the contents of this codebase were - [`1`](https://stackoverflow.com/a/23911671), [`2`](https://stackoverflow.com/a/26994722), [`3`](https://stackoverflow.com/a/42994680), [`4`](https://stackoverflow.com/questions/34110493). The codebase presented along with this repository improves upon those existing methods and are summarized at the end - [`Improvements with this repo?`](https://github.com/droyed/eucl_dist/wiki/Main-Article#gpu-implementation).
 
 Let's state the method in mathematical terms. So, we have two arrays `A` and `B` with shapes as - `(M,d)` and `(N,d)`. Thus, we are dealing with `d-dimensional` datasets. To compute the squared euclidean distance for each pair of elements off them - `x` and `y`, we need to find :
 
@@ -430,6 +430,18 @@ The best configurations and their corresponding speedup numbers are listed below
 ## Conclusion
 
 Looking at the speedups across various CPU and GPU implementations, we see that the speedups in general, scale linearly against the number of dimensions (columns). That sets up the initial motivation into why someone would want to look into such matrix multiplication based methods for computing euclidean distances. For cases with relatively lesser number of columns, to squeeze out the best possible performance, closer look into the various CPU and GPU configurations would be needed. A bigger picture would let us optimize further, as shown with GPU configurations. For cases involving relatively higher number of columns, given the noticeably high speedups, there's a stong argument in favour of leveraging these implementations.
+
+<div id='improvements'/>
+
+## Improvements with this repo?
+
+Let's summarize what's new with this codebase that are bringing out noticeable improvements over the existing methods :
+
+- Extended versions based approach : Uses better memory layout to create those extended arrays as we are using the contiguous memory locations for both accessing and assigning.
+
+- Accumulation based approach : Leverages more efficient `numpy.einsum` from NumPy module that does squaring and sum-reduction in one call. This has been explored in [this Stack overflow post](https://stackoverflow.com/a/42994680). We are further improving on it by by storing the matrix-multiplication result and subsequently adding into it squared row-wise summations of input arrays along the rows and columns in two subsequent steps.
+
+- GPU implementation : Presents GPU solutions to compute the distances by accumulation method. This includes low-level CUDA kernels for more control and explicit use of shared memory, together with `skcuda's` highly functional API calls to leverage GPU device for ease of use. The major tool for pushing the performance figures has been the use of CUBLAS for efficiently performing those matrix-multiplications on GPU.
 
 <div id='future_work'/>
 
