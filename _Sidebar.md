@@ -1,0 +1,32 @@
+**Main Article**
+* [[Introduction|Main-Article#introduction]]
+* [[Prospective Method|Main-Article#prospective-method]]
+* [[Methodology|Main-Article#methodology]]
+  * [[Accumulation based approach|Main-Article#i-accumulation-based-approach]]
+  * [[Extended versions based approach|Main-Article#ii-extended-versions-based-approach]]
+* [[CPU Implementation|Main-Article#cpu-implementation]]
+  * [[Boost with MKL|Main-Article#boost-with-mkl]]
+  * [[Benchmarking|Main-Article#benchmarking]]
+    * [[Benchmarking model|Main-Article#benchmarking-model]]
+    * [[Benchmarking results|Main-Article#benchmarking-results]]
+  * [[Choosing the right input arguments|Main-Article#choosing-the-right-input-arguments]]
+* [[GPU Implementation|Main-Article#gpu-implementation]]
+  * [[Various methods|Main-Article#various-methods]]
+  * [[Intricacies|Main-Article#intricacies]]
+  * [[Benchmarking|Main-Article#benchmarking-1]]
+    * [[Benchmarking model|Main-Article#benchmarking-model-1]]
+    * [[Benchmarking results|Main-Article#benchmarking-results-1]]
+* [[Combined best configurations|Main-Article#combined-best-configurations]]
+* [[Conclusion|Main-Article#conclusion]]
+* [[Future work|Main-Article#future-work]]
+* [[Feedback/Contributing|Main-Article#feedbackcontributing]]
+
+**Application Examples**
+* [[Example #1|Application-Examples#example-1]]
+* [[Example #2|Application-Examples#example-2]]
+* [[Example #3|Application-Examples#example-3]]
+
+**How to profile**
+* [[CPU Benchmarking|How-to-profile#cpu-benchmarking]]
+* [[GPU Benchmarking|How-to-profile#gpu-benchmarking]]
+* [[Combined results|How-to-profile#combined-results]]
